@@ -1,0 +1,49 @@
+body {
+    background: gray !important;
+    color: white;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h2 {
+    margin-top: 30px;
+}
+
+input {
+    display: block;
+    width: 320px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: none;
+}
+
+button {
+    padding: 10px 25px;
+    background-color: #ffcc00;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ffdb4d;
+}
+
+pre {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+}
+
+hr {
+    margin-top: 40px;
+    margin-bottom: 40px;
+    border: 1px solid rgba(255,255,255,0.3);
+}

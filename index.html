@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MarketAI Suite</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+
+<h1>MarketAI Suite</h1>
+
+<!-- ================= CAMPAIGN GENERATOR ================= -->
+<h2>Campaign Generator</h2>
+
+<input id="product" type="text" placeholder="Product">
+<input id="audience" type="text" placeholder="Target Audience">
+<input id="platform" type="text" placeholder="Platform">
+
+<button onclick="generateCampaign()">Generate Campaign</button>
+
+<pre id="campaignResult"></pre>
+
+<hr>
+
+<!-- ================= SALES PITCH GENERATOR ================= -->
+<h2>Sales Pitch Generator</h2>
+
+<input id="pitchProduct" type="text" placeholder="Product">
+<input id="customer" type="text" placeholder="Customer Persona">
+
+<button onclick="generatePitch()">Generate Pitch</button>
+
+<pre id="pitchResult"></pre>
+
+<hr>
+
+<!-- ================= LEAD SCORING ================= -->
+<h2>Lead Scoring</h2>
+
+<input id="budget" type="text" placeholder="Budget">
+<input id="need" type="text" placeholder="Need">
+<input id="urgency" type="text" placeholder="Urgency">
+
+<button onclick="scoreLead()">Score Lead</button>
+
+<pre id="leadResult"></pre>
+
+<script>
+function generateCampaign() {
+    fetch("/generate_campaign", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            product: document.getElementById("product").value,
+            audience: document.getElementById("audience").value,
+            platform: document.getElementById("platform").value
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("campaignResult").innerText = data.result;
+    });
+}
+
+function generatePitch() {
+    fetch("/generate_pitch", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            product: document.getElementById("pitchProduct").value,
+            customer: document.getElementById("customer").value
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("pitchResult").innerText = data.result;
+    });
+}
+
+function scoreLead() {
+    fetch("/score_lead", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            budget: document.getElementById("budget").value,
+            need: document.getElementById("need").value,
+            urgency: document.getElementById("urgency").value
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("leadResult").innerText = data.result;
+    });
+}
+</script>
+
+</body>
+</html>
